@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { Menu, X, Phone, Compass, Film, Building2, Sparkles } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import Logo from './Logo'
 
 export default function Navbar() {
@@ -9,7 +9,7 @@ export default function Navbar() {
 
   const navLinks = [
     { label: 'Properties', path: '/properties' },
-    { label: 'Cinematic Films', path: '/#cinematic-films' },
+    { label: 'Films', path: '/#cinematic-films' },
     { label: 'Neighborhoods', path: '/#neighborhoods' },
     { label: 'About', path: '/about' },
     { label: 'Contact', path: '/contact' }
@@ -21,16 +21,13 @@ export default function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-40 bg-[#FAF8F5]/90 backdrop-blur-md border-b border-[#ECE6DE] transition-all">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-        
-        {/* Brand Wordmark */}
-        <Link to="/" className="inline-block">
+    <header className="sticky top-0 z-[300] bg-paper border-b border-rule">
+      <div className="container h-[72px] flex items-center justify-between gap-6">
+        <Link to="/" className="no-underline shrink-0" aria-label="Aevora home">
           <Logo />
         </Link>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden lg:flex items-center gap-8" aria-label="Primary">
           {navLinks.map((link) => {
             const isAnchor = link.path.startsWith('/#')
             if (isAnchor) {
@@ -38,7 +35,7 @@ export default function Navbar() {
                 <a
                   key={link.label}
                   href={link.path}
-                  className="text-xs uppercase tracking-wider font-medium text-[#5E564A] hover:text-[#1A1A1A] transition-colors"
+                  className="text-sm font-medium text-ink-2 hover:text-ink whitespace-nowrap no-underline hover:underline transition-colors"
                 >
                   {link.label}
                 </a>
@@ -48,10 +45,10 @@ export default function Navbar() {
               <Link
                 key={link.label}
                 to={link.path}
-                className={`text-xs uppercase tracking-wider font-medium transition-colors ${
+                className={`text-sm font-medium whitespace-nowrap transition-colors ${
                   isActive(link.path)
-                    ? 'text-[#1A1A1A] font-semibold underline underline-offset-8 decoration-[#BDB09E]'
-                    : 'text-[#5E564A] hover:text-[#1A1A1A]'
+                    ? 'text-ink underline'
+                    : 'text-ink-2 hover:text-ink no-underline hover:underline'
                 }`}
               >
                 {link.label}
@@ -60,32 +57,30 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* CTA & Private Client Advisor Button */}
-        <div className="hidden sm:flex items-center gap-4">
+        <div className="hidden lg:flex items-center">
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm bg-[#1E1E1E] hover:bg-[#333333] text-[#FAF8F5] text-xs uppercase tracking-widest font-medium transition-all shadow-2xs"
+            className="btn btn--secondary text-sm min-h-[44px] px-4"
           >
-            <span>Contact Us</span>
+            Schedule viewing
           </Link>
         </div>
 
-        {/* Mobile menu button */}
-        <div className="md:hidden flex items-center">
+        <div className="lg:hidden flex items-center">
           <button
+            type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 rounded-xs text-[#2E2922] hover:bg-[#F2ECE3] transition-colors"
-            aria-label="Toggle Navigation Menu"
+            className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center border border-rule text-ink hover:bg-paper-2 transition-colors"
+            aria-label="Toggle navigation menu"
+            aria-expanded={mobileMenuOpen}
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileMenuOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
           </button>
         </div>
-
       </div>
 
-      {/* Mobile Menu Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[#FAF8F5] border-b border-[#ECE6DE] px-4 pt-3 pb-6 space-y-3 shadow-lg">
+        <div className="lg:hidden bg-paper border-b border-rule px-4 py-4 space-y-1">
           {navLinks.map((link) => {
             const isAnchor = link.path.startsWith('/#')
             if (isAnchor) {
@@ -94,7 +89,7 @@ export default function Navbar() {
                   key={link.label}
                   href={link.path}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block py-2 text-sm uppercase tracking-wider font-medium text-[#4A4338] border-b border-[#F0EBE3]"
+                  className="block py-3 text-md font-medium text-ink border-b border-rule no-underline"
                 >
                   {link.label}
                 </a>
@@ -105,7 +100,7 @@ export default function Navbar() {
                 key={link.label}
                 to={link.path}
                 onClick={() => setMobileMenuOpen(false)}
-                className="block py-2 text-sm uppercase tracking-wider font-medium text-[#4A4338] border-b border-[#F0EBE3]"
+                className="block py-3 text-md font-medium text-ink border-b border-rule no-underline"
               >
                 {link.label}
               </Link>
@@ -115,9 +110,9 @@ export default function Navbar() {
             <Link
               to="/contact"
               onClick={() => setMobileMenuOpen(false)}
-              className="w-full text-center block py-3 bg-[#1E1E1E] text-white text-xs uppercase tracking-widest font-medium rounded-sm"
+              className="btn btn--primary w-full"
             >
-              Schedule Private Viewing
+              Schedule viewing
             </Link>
           </div>
         </div>

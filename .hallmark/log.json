@@ -1,0 +1,31 @@
+[
+  {
+    "date": "2026-12-04",
+    "mode": "redesign",
+    "depth": "full",
+    "scope": "site",
+    "genre": "editorial",
+    "shape": "Split Studio",
+    "theme": "brand (Aevora warm parchment & sandstone)",
+    "axes": "light/high-contrast-serif/warm",
+    "hero": "Poster",
+    "nav": "edge-aligned",
+    "footer": "statement",
+    "imagery": "photographs, natural (existing project assets)",
+    "photos": [],
+    "entry": "src/pages/HomePage.jsx",
+    "fingerprint": "Left-margin|Two-column asymmetric|Hairline|Solid|Full-bleed|Fade-up stagger",
+    "sections": [
+      "Hero (Poster)",
+      "Three flagship Pune mandates (Grid)",
+      "Flagship estates on film (Ink band Split + Video)",
+      "Pune neighborhoods (Ruled Rows)",
+      "The Aevora Standard (Statement + Ruled Columns)",
+      "Private consultation close",
+      "Statement Footer"
+    ],
+    "signature": "Full-bleed Poster hero with Playfair Display and ruled residence search counter anchored low and left",
+    "waived": ["65"],
+    "prompt": "Architectural real estate and private residential advisory in Pune (full Hallmark redesign keeping Aevora brand theme, Playfair Display + Plus Jakarta Sans fonts, and full-bleed Poster hero)"
+  }
+]

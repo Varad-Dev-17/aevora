@@ -12,7 +12,7 @@ export const PUNE_NEIGHBORHOODS = [
   {
     id: "koregaon-park",
     name: "Koregaon Park",
-    description: "Pune's premier heritage neighborhood, renowned for leafy banyan canopies, historic bungalows, and refined cosmopolitan lifestyle.",
+    description: "Pune’s premier heritage neighborhood, renowned for leafy banyan canopies, historic bungalows, and refined cosmopolitan lifestyle.",
     image: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=80",
     propertiesCount: 6,
     avgPrice: "₹5.5 - 18 Cr"
@@ -84,7 +84,7 @@ export const PROPERTIES = [
       "22-Foot Double Height Living Salon",
       "Private High-Speed Elevator Access",
       "Italian Travertine & Warm Teak Flooring",
-      "Miele-Equipped Chef's Kitchen",
+      "Miele-Equipped Chef’s Kitchen",
       "Automated Lutron Lighting & Climate",
       "Air Purification & Acoustic Glazing",
       "24/7 Dedicated Concierge & Valet"
@@ -130,7 +130,7 @@ export const PROPERTIES = [
       aspectRatio: "16:9",
       description: "Fluid walkthrough through the central frangipani courtyard and sunlit colonnade."
     },
-    description: "Nestled in Koregaon Park's most coveted private avenue, The Banyan Pavilion redefines tropical urban living. Designed around a sacred central courtyard with reflecting lily pools and aged frangipani trees, the residence blurs indoor and outdoor boundaries through pivoting glass doors. Natural basalt stone, exposed concrete, and brass detailing create a serene sanctuary minutes from Osho Teerth Park.",
+    description: "Nestled in Koregaon Park’s most coveted private avenue, The Banyan Pavilion redefines tropical urban living. Designed around a sacred central courtyard with reflecting lily pools and aged frangipani trees, the residence blurs indoor and outdoor boundaries through pivoting glass doors. Natural basalt stone, exposed concrete, and brass detailing create a serene sanctuary minutes from Osho Teerth Park.",
     amenities: [
       "Central Lily Courtyard with Water Features",
       "Private Lap Pool with Sunken Lounge",
@@ -238,7 +238,7 @@ export const PROPERTIES = [
       "Net-Zero Solar & Thermal Architecture",
       "Acoustically Isolated Executive Home Office",
       "Zen Meditation Rock Garden & Water Basin",
-      "Seamless Indoor-Outdoor Glass Transitions",
+      "Flush Indoor-Outdoor Glass Transitions",
       "Smart Irrigation & Native Plant Gardens",
       "High-Performance Fiber Optic Backbone",
       "Covered Al-Fresco Dining Deck",
@@ -306,7 +306,7 @@ export const PROPERTIES = [
   {
     id: "north-main-luxury-residence-kp",
     title: "North Main Residence",
-    tagline: "Discreet low-rise garden condominium in Koregaon Park's cultural core",
+    tagline: "Discreet low-rise garden condominium in Koregaon Park’s cultural core",
     location: "North Main Road, Koregaon Park, Pune",
     neighborhood: "Koregaon Park",
     price: "₹7.20 Cr",

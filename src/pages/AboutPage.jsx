@@ -1,145 +1,153 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { Building, Award, Shield, Users, Compass, ArrowRight } from 'lucide-react'
 
 export default function AboutPage() {
   const leadership = [
     {
       name: "Rohan Kulkarni",
-      role: "Managing Director & Founder",
-      bio: "Over 18 years shaping landmark property acquisitions and architectural advisory across Pune and Mumbai.",
-      avatar: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80"
+      role: "Managing Director and Founder",
+      bio: "Over 18 years shaping landmark property acquisitions and architectural advisory across Pune and Mumbai."
     },
     {
       name: "Aditi Deshmukh",
       role: "Principal Private Client Advisor",
-      bio: "Specializing in high-value sky penthouses and heritage estates in Koregaon Park and Baner Hills.",
-      avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80"
+      bio: "Specializing in high-value sky penthouses and heritage estates in Koregaon Park and Baner Hills."
     },
     {
       name: "Nikhil Ranade",
-      role: "Director of Architectural Cinema & Media",
-      bio: "Pioneering spatial cinematography and drone visualization for luxury property presentations.",
-      avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80"
+      role: "Director of Architectural Cinema and Media",
+      bio: "Directing spatial cinematography and aerial documentation for luxury residential mandates."
     }
   ]
 
   return (
-    <div className="space-y-24 py-12 md:py-16">
-      
-      {/* Hero Narrative */}
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
-        <span className="text-xs uppercase font-mono tracking-widest text-[#786F62] block">
-          ABOUT AEVORA
-        </span>
-        <h1 className="font-serif-heading text-4xl sm:text-5xl md:text-6xl text-[#1A1A1A] leading-tight">
-          An Agency Defined by Architecture, Light, and Discretion.
-        </h1>
-        <p className="text-base sm:text-lg text-[#5E5549] font-light leading-relaxed">
-          Aevora was founded on a simple observation: high-end real estate in Pune was being marketed through commodified classified portals that failed to honor the emotional depth, craftsmanship, and spatial poetry of fine homes.
-        </p>
-      </section>
-
-      {/* Large Visual Section */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative aspect-[21/9] rounded-sm overflow-hidden border border-[#DDD5CA]">
-          <img
-            src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=2000&q=85"
-            alt="Aevora architectural heritage in Pune"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-          <div className="absolute bottom-6 left-6 right-6 text-white flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div>
-              <p className="font-serif-heading text-2xl font-light">The Pune Architectural Renaissance</p>
-              <p className="text-xs text-[#DDD5CA] font-light">From classic bungalows in Koregaon Park to cantilevered hill residences in Baner</p>
-            </div>
-            <span className="text-xs font-mono uppercase tracking-widest text-[#E6DED3]">Est. 2021 • Pune</span>
-          </div>
-        </div>
-      </section>
-
-      {/* Pillars */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="p-8 bg-[#FAF8F5] border border-[#DDD5CA] rounded-sm space-y-3">
-            <Award className="w-6 h-6 text-[#8F816F]" />
-            <h3 className="font-serif-heading text-xl text-[#1E1E1E]">Architectural Curation</h3>
-            <p className="text-xs sm:text-sm text-[#61584C] font-light leading-relaxed">
-              We decline more representations than we accept. A residence must showcase exceptional natural lighting, thoughtful volume, and lasting materiality before earning inclusion in our catalogue.
+    <div>
+      {/* Hero Split */}
+      <section className="border-b border-rule py-16 lg:py-24">
+        <div className="container grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="lg:col-span-6 space-y-6">
+            <h1 className="font-display text-display-s text-ink">
+              Architecture, light, and client discretion.
+            </h1>
+            <p className="lead text-ink-2">
+              Aevora curates Pune homes defined by natural daylight, spatial proportion, and architectural craft.
             </p>
           </div>
 
-          <div className="p-8 bg-[#FAF8F5] border border-[#DDD5CA] rounded-sm space-y-3">
-            <Compass className="w-6 h-6 text-[#8F816F]" />
-            <h3 className="font-serif-heading text-xl text-[#1E1E1E]">Cinematic Storytelling</h3>
-            <p className="text-xs sm:text-sm text-[#61584C] font-light leading-relaxed">
-              Every flagship listing is accompanied by a custom 4K property film capturing transitions of daylight, acoustics, and seamless connections between interiors and outdoor grounds.
-            </p>
-          </div>
-
-          <div className="p-8 bg-[#FAF8F5] border border-[#DDD5CA] rounded-sm space-y-3">
-            <Shield className="w-6 h-6 text-[#8F816F]" />
-            <h3 className="font-serif-heading text-xl text-[#1E1E1E]">Discreet Acquisitions</h3>
-            <p className="text-xs sm:text-sm text-[#61584C] font-light leading-relaxed">
-              Our private client practice orchestrates off-market transactions with stringent privacy protocols, protecting the confidentiality of buyers and sellers alike.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Leadership */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        <div className="text-center max-w-2xl mx-auto">
-          <span className="text-xs uppercase font-mono tracking-widest text-[#786F62] block mb-1">
-            PRIVATE CLIENT ADVISORY
-          </span>
-          <h2 className="font-serif-heading text-3xl sm:text-4xl text-[#1A1A1A]">
-            Agency Leadership
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {leadership.map((leader, i) => (
-            <div key={i} className="border border-[#DDD5CA] bg-[#FAF8F5] rounded-sm overflow-hidden">
-              <div className="aspect-[4/3] bg-[#EAE3D8] overflow-hidden">
+          <div className="lg:col-span-6">
+            <figure>
+              <div
+                className="w-full aspect-[16/10]"
+                data-slot="about-hero"
+                data-alt="Modern courtyard villa exterior in Koregaon Park, Pune"
+              >
                 <img
-                  src={leader.avatar}
-                  alt={leader.name}
-                  className="w-full h-full object-cover"
+                  src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=2000&q=85"
+                  alt="Courtyard residence in Pune"
+                  width="2000"
+                  height="1250"
+                  fetchPriority="high"
                 />
               </div>
-              <div className="p-6 space-y-2">
-                <h3 className="text-base font-semibold text-[#1F1B16]">{leader.name}</h3>
-                <p className="text-xs text-[#7A7165] font-mono uppercase tracking-wider">{leader.role}</p>
-                <p className="text-xs text-[#5C5449] font-light leading-relaxed pt-2">
+              <figcaption className="caption flex items-baseline justify-between gap-4 border-t border-guide pt-2">
+                <span>Koregaon Park and Baner Hills, Pune</span>
+                <span className="font-outlier num">Est. 2021</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      {/* Practice Pillars — Ruled Rows */}
+      <section className="py-24 border-b border-rule">
+        <div className="container space-y-10">
+          <h2 className="font-display text-section text-ink">
+            How we evaluate mandates
+          </h2>
+
+          <div className="rule--double divide-y divide-rule border-b border-rule">
+            <div className="py-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-baseline">
+              <h3 className="md:col-span-4 font-display text-title text-ink">
+                Architectural curation
+              </h3>
+              <p className="md:col-span-8 text-ink-2 max-w-[65ch]">
+                We decline more representations than we accept. A residence must demonstrate natural daylight, thoughtful volume, and lasting materiality before earning inclusion in our catalogue.
+              </p>
+            </div>
+
+            <div className="py-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-baseline">
+              <h3 className="md:col-span-4 font-display text-title text-ink">
+                Cinematic storytelling
+              </h3>
+              <p className="md:col-span-8 text-ink-2 max-w-[65ch]">
+                Every flagship listing is accompanied by a custom 4K property film capturing transitions of daylight, acoustics, and direct connections between interiors and outdoor grounds.
+              </p>
+            </div>
+
+            <div className="py-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-baseline">
+              <h3 className="md:col-span-4 font-display text-title text-ink">
+                Discreet acquisitions
+              </h3>
+              <p className="md:col-span-8 text-ink-2 max-w-[65ch]">
+                Our private client practice orchestrates off-market transactions with strict privacy protocols, protecting the confidentiality of buyers and sellers alike.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Leadership — Ruled Specimen Rows */}
+      <section className="py-24 bg-paper-2 border-b border-rule">
+        <div className="container space-y-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+            <div className="lg:col-span-6">
+              <h2 className="font-display text-section text-ink">
+                Pune advisory directors
+              </h2>
+            </div>
+            <div className="lg:col-span-6">
+              <p className="text-ink-2">
+                Senior private client advisors overseeing Pune residential mandates and architectural documentation.
+              </p>
+            </div>
+          </div>
+
+          <div className="border-t border-b border-rule divide-y divide-rule">
+            {leadership.map((leader, i) => (
+              <div key={i} className="py-6 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-baseline">
+                <h3 className="md:col-span-4 font-display text-title text-ink">
+                  {leader.name}
+                </h3>
+                <p className="md:col-span-3 text-sm font-medium text-muted">
+                  {leader.role}
+                </p>
+                <p className="md:col-span-5 text-sm text-ink-2">
                   {leader.bio}
                 </p>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 
       {/* CTA */}
-      <section className="max-w-4xl mx-auto px-4 text-center space-y-6">
-        <h2 className="font-serif-heading text-3xl text-[#1A1A1A]">
-          Begin Your Conversation With Aevora
-        </h2>
-        <p className="text-sm text-[#635A4D] font-light">
-          Whether you are seeking a residence in Pune or exploring confidential representation for an architectural estate.
-        </p>
-        <div>
-          <Link
-            to="/contact"
-            className="inline-flex items-center gap-2 px-8 py-3.5 bg-[#1E1E1E] text-white text-xs uppercase tracking-widest font-medium rounded-sm"
-          >
-            <span>Connect with our Directors</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
+      <section className="py-24">
+        <div className="container grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-8 space-y-4">
+            <h2 className="font-display text-section text-ink">
+              Begin your conversation with Aevora
+            </h2>
+            <p className="lead text-ink-2">
+              Seek a residence in Pune or discuss confidential representation for an architectural estate.
+            </p>
+          </div>
+          <div className="lg:col-span-4 lg:text-right">
+            <Link to="/contact" className="btn btn--primary">
+              Connect with our directors
+            </Link>
+          </div>
         </div>
       </section>
-
     </div>
   )
 }

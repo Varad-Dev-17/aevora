@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { MapPin, Phone, Mail, Clock, Send, Check, ShieldCheck } from 'lucide-react'
+import { Send, ShieldCheck } from 'lucide-react'
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -19,213 +19,212 @@ export default function ContactPage() {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 space-y-16">
-      
-      {/* Page Header */}
-      <div className="text-center max-w-2xl mx-auto space-y-4">
-        <span className="text-xs uppercase font-mono tracking-widest text-[#786F62] block">
-          PRIVATE CLIENT SERVICES
-        </span>
-        <h1 className="font-serif-heading text-4xl sm:text-5xl text-[#1A1A1A]">
-          Connect With Aevora
-        </h1>
-        <p className="text-sm md:text-base text-[#61574A] font-light leading-relaxed">
-          Our advisors represent private collectors, family offices, and discerning individuals seeking exceptional architectural residences in Pune.
-        </p>
+    <div className="container py-16 space-y-12">
+      {/* Header */}
+      <div className="pb-8 border-b border-rule grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+        <div className="lg:col-span-7 space-y-4">
+          <h1 className="font-display text-display-s text-ink">
+            Connect with Aevora
+          </h1>
+          <p className="lead text-ink-2">
+            Our advisors represent private collectors, family offices, and individuals seeking architectural residences in Pune.
+          </p>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-        
-        {/* Left Column: Contact Form (7 cols) */}
-        <div className="lg:col-span-7 bg-[#FAF8F5] border border-[#DDD5CA] rounded-sm p-8 sm:p-10 shadow-2xs">
-          
-          <h2 className="font-serif-heading text-2xl text-[#1A1A1A] mb-2">
-            Schedule a Confidential Consultation
-          </h2>
-          <p className="text-xs text-[#706658] font-light mb-8">
-            Complete the form below and a private client advisor will respond within 24 business hours.
-          </p>
+        {/* Left Column: Consultation Form (7 cols) */}
+        <div className="lg:col-span-7 bg-paper-2 border border-rule p-6 sm:p-10 space-y-6">
+          <div className="space-y-2">
+            <h2 className="font-display text-section text-ink">
+              Confidential consultation
+            </h2>
+            <p className="text-sm text-muted">
+              Complete the brief below or reach our Koregaon Park flagship desk directly.
+            </p>
+          </div>
 
-          {submitted ? (
-            <div className="p-8 bg-[#F4EFE9] border border-[#DDD5CA] rounded-xs text-center space-y-3">
-              <div className="w-12 h-12 bg-emerald-800 text-white rounded-full flex items-center justify-center mx-auto">
-                <Check className="w-6 h-6" />
-              </div>
-              <h3 className="font-serif-heading text-2xl text-[#1A1A1A]">Inquiry Received</h3>
-              <p className="text-xs text-[#5E5549] max-w-md mx-auto font-light leading-relaxed">
-                Thank you, {formData.name}. Your inquiry has been routed to our Senior Private Client Advisory desk in Pune. We will reach out to you discreetly via {formData.email || formData.phone}.
-              </p>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-4 text-xs">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-[#574E42] mb-1 font-medium">Your Name *</label>
-                  <input
-                    type="text"
-                    required
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="e.g. Vikram Singhania"
-                    className="w-full p-3 bg-[#F8F5EE] border border-[#DDD5CA] rounded-xs text-[#1E1E1E] focus:outline-none focus:border-[#1E1E1E]"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-[#574E42] mb-1 font-medium">Email Address *</label>
-                  <input
-                    type="email"
-                    required
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    placeholder="v.singhania@domain.com"
-                    className="w-full p-3 bg-[#F8F5EE] border border-[#DDD5CA] rounded-xs text-[#1E1E1E] focus:outline-none focus:border-[#1E1E1E]"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-[#574E42] mb-1 font-medium">Direct Telephone *</label>
-                  <input
-                    type="tel"
-                    required
-                    value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    placeholder="+91 98220 XXXXX"
-                    className="w-full p-3 bg-[#F8F5EE] border border-[#DDD5CA] rounded-xs text-[#1E1E1E] focus:outline-none focus:border-[#1E1E1E]"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-[#574E42] mb-1 font-medium">Inquiry Type</label>
-                  <select
-                    value={formData.inquiryType}
-                    onChange={(e) => setFormData({ ...formData, inquiryType: e.target.value })}
-                    className="w-full p-3 bg-[#F8F5EE] border border-[#DDD5CA] rounded-xs text-[#1E1E1E] focus:outline-none focus:border-[#1E1E1E]"
-                  >
-                    <option value="Acquisition / Buying">Property Acquisition</option>
-                    <option value="Representation / Selling">Confidential Representation / Sale</option>
-                    <option value="Cinematic Media">Architectural Film Commission</option>
-                    <option value="Other">General Private Client Inquiry</option>
-                  </select>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-[#574E42] mb-1 font-medium">Preferred Neighborhood</label>
-                  <select
-                    value={formData.neighborhood}
-                    onChange={(e) => setFormData({ ...formData, neighborhood: e.target.value })}
-                    className="w-full p-3 bg-[#F8F5EE] border border-[#DDD5CA] rounded-xs text-[#1E1E1E] focus:outline-none focus:border-[#1E1E1E]"
-                  >
-                    <option value="Koregaon Park">Koregaon Park</option>
-                    <option value="Baner">Baner & Baner Hills</option>
-                    <option value="Kharadi">Kharadi Riverfront</option>
-                    <option value="Hinjawadi">Hinjawadi Foothills</option>
-                    <option value="Other">Other Prime Pune Enclave</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-[#574E42] mb-1 font-medium">Investment Budget</label>
-                  <select
-                    value={formData.budget}
-                    onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
-                    className="w-full p-3 bg-[#F8F5EE] border border-[#DDD5CA] rounded-xs text-[#1E1E1E] focus:outline-none focus:border-[#1E1E1E]"
-                  >
-                    <option value="under-5cr">Under ₹5 Cr</option>
-                    <option value="5cr-10cr">₹5 Cr – ₹10 Cr</option>
-                    <option value="above-10cr">Above ₹10 Cr</option>
-                    <option value="undisclosed">Confidential / Undisclosed</option>
-                  </select>
-                </div>
-              </div>
-
+          <form onSubmit={handleSubmit} data-endpoint="" noValidate className="space-y-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-[#574E42] mb-1 font-medium">Confidential Message</label>
-                <textarea
-                  rows={4}
-                  value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  placeholder="Detail any specific architectural preferences, square footage requirements, or viewing schedules..."
-                  className="w-full p-3 bg-[#F8F5EE] border border-[#DDD5CA] rounded-xs text-[#1E1E1E] focus:outline-none focus:border-[#1E1E1E]"
+                <label htmlFor="contact-name" className="block text-sm font-medium text-ink-2 mb-1">
+                  Your name (required)
+                </label>
+                <input
+                  id="contact-name"
+                  name="name"
+                  type="text"
+                  required
+                  aria-required="true"
+                  value={formData.name}
+                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  placeholder="Vikram Singhania"
+                  className="field-control"
                 />
               </div>
 
-              <div className="pt-2">
-                <button
-                  type="submit"
-                  className="w-full sm:w-auto px-8 py-3.5 bg-[#1E1E1E] hover:bg-[#333333] text-white text-xs uppercase tracking-widest font-medium transition-colors flex items-center justify-center gap-2 rounded-xs"
+              <div>
+                <label htmlFor="contact-email" className="block text-sm font-medium text-ink-2 mb-1">
+                  Email address (required)
+                </label>
+                <input
+                  id="contact-email"
+                  name="email"
+                  type="email"
+                  required
+                  aria-required="true"
+                  value={formData.email}
+                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  placeholder="name@example.com"
+                  className="field-control"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label htmlFor="contact-phone" className="block text-sm font-medium text-ink-2 mb-1">
+                  Direct telephone (required)
+                </label>
+                <input
+                  id="contact-phone"
+                  name="phone"
+                  type="tel"
+                  required
+                  aria-required="true"
+                  value={formData.phone}
+                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                  placeholder="+91 98220 00000"
+                  className="field-control"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="contact-type" className="block text-sm font-medium text-ink-2 mb-1">
+                  Inquiry type
+                </label>
+                <select
+                  id="contact-type"
+                  name="inquiryType"
+                  value={formData.inquiryType}
+                  onChange={(e) => setFormData({ ...formData, inquiryType: e.target.value })}
+                  className="field-control"
                 >
-                  <Send className="w-3.5 h-3.5" />
-                  <span>Send Confidential Inquiry</span>
-                </button>
+                  <option value="Acquisition / Buying">Property acquisition</option>
+                  <option value="Representation / Selling">Confidential representation or sale</option>
+                  <option value="Cinematic Media">Architectural film commission</option>
+                  <option value="Other">General private client inquiry</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label htmlFor="contact-neighborhood" className="block text-sm font-medium text-ink-2 mb-1">
+                  Preferred neighborhood
+                </label>
+                <select
+                  id="contact-neighborhood"
+                  name="neighborhood"
+                  value={formData.neighborhood}
+                  onChange={(e) => setFormData({ ...formData, neighborhood: e.target.value })}
+                  className="field-control"
+                >
+                  <option value="Koregaon Park">Koregaon Park</option>
+                  <option value="Baner">Baner and Baner Hills</option>
+                  <option value="Kharadi">Kharadi Riverfront</option>
+                  <option value="Hinjawadi">Hinjawadi Foothills</option>
+                  <option value="Other">Other Pune enclave</option>
+                </select>
               </div>
 
-              <div className="pt-3 flex items-center gap-2 text-[11px] text-[#7A7165]">
-                <ShieldCheck className="w-4 h-4 text-[#8C7E6C] shrink-0" />
-                <span>All client correspondence is strictly confidential.</span>
+              <div>
+                <label htmlFor="contact-budget" className="block text-sm font-medium text-ink-2 mb-1">
+                  Investment budget
+                </label>
+                <select
+                  id="contact-budget"
+                  name="budget"
+                  value={formData.budget}
+                  onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
+                  className="field-control"
+                >
+                  <option value="under-5cr">Under ₹5 Cr</option>
+                  <option value="5cr-10cr">₹5 Cr to ₹10 Cr</option>
+                  <option value="above-10cr">Above ₹10 Cr</option>
+                  <option value="undisclosed">Confidential or undisclosed</option>
+                </select>
               </div>
-            </form>
-          )}
+            </div>
 
+            <div>
+              <label htmlFor="contact-message" className="block text-sm font-medium text-ink-2 mb-1">
+                Confidential message
+              </label>
+              <textarea
+                id="contact-message"
+                name="message"
+                rows={4}
+                value={formData.message}
+                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                placeholder="Architectural preferences, area requirements, or preferred viewing dates"
+                className="field-control"
+              />
+            </div>
+
+            <div className="space-y-3 pt-2">
+              <button type="submit" className="btn btn--primary">
+                <Send className="w-4 h-4" aria-hidden="true" />
+                <span>Send inquiry</span>
+              </button>
+
+              <p className="min-h-[1lh] text-sm text-ink-2" aria-live="polite">
+                {submitted
+                  ? 'Nothing was sent: this consultation form is not connected to a server yet. Please call +91 (020) 8492-3000 or email concierge@aevora.com.'
+                  : ''}
+              </p>
+            </div>
+
+            <div className="pt-4 border-t border-rule flex items-center gap-2 text-xs text-muted">
+              <ShieldCheck className="w-4 h-4 text-ink shrink-0" aria-hidden="true" />
+              <span>All client correspondence is strictly confidential.</span>
+            </div>
+          </form>
         </div>
 
-        {/* Right Column: Pune Studios & Information (5 cols) */}
-        <div className="lg:col-span-5 space-y-8">
-          
-          {/* Koregaon Park Studio */}
-          <div className="p-6 bg-[#FAF8F5] border border-[#DDD5CA] rounded-sm space-y-3">
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#786E60]">
-              <MapPin className="w-3.5 h-3.5 text-[#8C7E6C]" />
-              <span>Flagship Studio</span>
-            </div>
-            <h3 className="font-serif-heading text-xl text-[#1E1E1E]">Koregaon Park</h3>
-            <p className="text-xs text-[#635A4E] font-light leading-relaxed">
-              Lane 5, North Main Road, Koregaon Park<br />
-              Pune, Maharashtra 411001, India
+        {/* Right Column: Pune Studios (5 cols) */}
+        <div className="lg:col-span-5 divide-y divide-rule border-t border-b border-rule h-fit">
+          <div className="py-6 space-y-2">
+            <h3 className="font-display text-title text-ink">Koregaon Park flagship studio</h3>
+            <p className="text-sm text-ink-2">
+              Lane 5, North Main Road, Koregaon Park, Pune, Maharashtra 411001
             </p>
-            <div className="pt-2 border-t border-[#ECE5DB] text-xs text-[#524B40] space-y-1 font-light">
-              <p>Telephone: +91 (020) 8492-3000</p>
-              <p>Direct: +91 98220 84920</p>
-            </div>
-          </div>
-
-          {/* Baner Studio */}
-          <div className="p-6 bg-[#FAF8F5] border border-[#DDD5CA] rounded-sm space-y-3">
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#786E60]">
-              <MapPin className="w-3.5 h-3.5 text-[#8C7E6C]" />
-              <span>West Studio & Gallery</span>
-            </div>
-            <h3 className="font-serif-heading text-xl text-[#1E1E1E]">Baner Hills</h3>
-            <p className="text-xs text-[#635A4E] font-light leading-relaxed">
-              Baner-Pashan Link Road, Baner<br />
-              Pune, Maharashtra 411045, India
-            </p>
-            <div className="pt-2 border-t border-[#ECE5DB] text-xs text-[#524B40] space-y-1 font-light">
-              <p>Telephone: +91 (020) 8492-3005</p>
-              <p>Email: baner@aevora.com</p>
-            </div>
-          </div>
-
-          {/* Hours & Protocol */}
-          <div className="p-6 bg-[#F4EFE9] border border-[#DDD5CA] rounded-sm space-y-2 text-xs text-[#5C5346] font-light">
-            <div className="flex items-center gap-2 font-medium text-[#29231D]">
-              <Clock className="w-3.5 h-3.5" />
-              <span>Private Consultation Hours</span>
-            </div>
-            <p className="leading-relaxed">
-              Monday through Saturday: 10:00 AM – 7:00 PM IST<br />
-              Sunday: By advance private appointment only.
+            <p className="font-outlier text-sm text-ink num pt-1">
+              +91 (020) 8492-3000, +91 98220 84920
             </p>
           </div>
 
+          <div className="py-6 space-y-2">
+            <h3 className="font-display text-title text-ink">Baner Hills west gallery</h3>
+            <p className="text-sm text-ink-2">
+              Baner-Pashan Link Road, Baner, Pune, Maharashtra 411045
+            </p>
+            <p className="font-outlier text-sm text-ink num pt-1">
+              +91 (020) 8492-3005, baner@aevora.com
+            </p>
+          </div>
+
+          <div className="py-6 space-y-2">
+            <h3 className="font-display text-title text-ink">Consultation hours</h3>
+            <p className="text-sm text-ink-2">
+              Monday through Saturday: 10:00 AM to 7:00 PM IST
+            </p>
+            <p className="text-sm text-muted">
+              Sunday: by advance private appointment only.
+            </p>
+          </div>
         </div>
-
       </div>
-
     </div>
   )
 }

@@ -1,10 +1,6 @@
 import React, { useState } from 'react'
-import { useParams, Link, Navigate } from 'react-router-dom'
-import {
-  MapPin, Bed, Bath, Maximize2, Car, Calendar, Layers, ShieldCheck,
-  Check, Phone, Mail, Share2, Heart, Film, ArrowLeft, ArrowRight,
-  Sparkles, Send, User, ChevronRight, AlertCircle
-} from 'lucide-react'
+import { useParams, Link } from 'react-router-dom'
+import { Check, ArrowLeft, ArrowRight, Send, ShieldCheck } from 'lucide-react'
 import { getPropertyById, getSimilarProperties } from '../data/properties'
 import CinematicVideoPlayer from '../components/CinematicVideoPlayer'
 import PropertyCard from '../components/PropertyCard'
@@ -22,18 +18,17 @@ export default function PropertyDetailPage() {
 
   if (!property) {
     return (
-      <div className="max-w-4xl mx-auto px-4 py-24 text-center space-y-6">
-        <h1 className="font-serif-heading text-4xl text-[#1A1A1A]">Residence Not Found</h1>
-        <p className="text-sm text-[#665D50] font-light">
+      <div className="container py-24 space-y-6">
+        <h1 className="font-display text-display-s text-ink">Residence not found</h1>
+        <p className="lead text-ink-2">
           The requested property identifier does not exist or has been withdrawn from private curation.
         </p>
-        <Link
-          to="/properties"
-          className="inline-flex items-center gap-2 px-6 py-3 bg-[#1E1E1E] text-white text-xs uppercase tracking-widest font-medium rounded-sm"
-        >
-          <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Return to All Properties</span>
-        </Link>
+        <div>
+          <Link to="/properties" className="btn btn--primary">
+            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+            <span>Return to all properties</span>
+          </Link>
+        </div>
       </div>
     )
   }
@@ -46,376 +41,285 @@ export default function PropertyDetailPage() {
   }
 
   return (
-    <div className="space-y-16 py-8 md:py-12">
-      
-      {/* Top Breadcrumb & Status Navigation */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#ECE6DE] text-xs">
-          
-          <nav className="flex items-center gap-2 text-[#7A7165]">
-            <Link to="/" className="hover:text-[#1A1A1A] transition-colors">Home</Link>
-            <ChevronRight className="w-3 h-3 text-[#B0A594]" />
-            <Link to="/properties" className="hover:text-[#1A1A1A] transition-colors">Properties</Link>
-            <ChevronRight className="w-3 h-3 text-[#B0A594]" />
-            <Link to={`/properties?location=${encodeURIComponent(property.neighborhood)}`} className="hover:text-[#1A1A1A] transition-colors">
-              {property.neighborhood}
-            </Link>
-            <ChevronRight className="w-3 h-3 text-[#B0A594]" />
-            <span className="text-[#1A1A1A] font-medium truncate max-w-[200px]">{property.title}</span>
-          </nav>
+    <div className="container py-12 space-y-16">
+      {/* Top Breadcrumb & Reference */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-rule text-sm">
+        <nav className="flex flex-wrap items-center gap-2 text-muted" aria-label="Breadcrumb">
+          <Link to="/" className="no-underline hover:underline text-ink-2">Home</Link>
+          <span aria-hidden="true">/</span>
+          <Link to="/properties" className="no-underline hover:underline text-ink-2">Properties</Link>
+          <span aria-hidden="true">/</span>
+          <Link
+            to={`/properties?location=${encodeURIComponent(property.neighborhood)}`}
+            className="no-underline hover:underline text-ink-2"
+          >
+            {property.neighborhood}
+          </Link>
+          <span aria-hidden="true">/</span>
+          <span className="text-ink font-medium">{property.title}</span>
+        </nav>
 
-          <div className="flex items-center gap-4 text-xs">
-            <span className="px-2.5 py-1 rounded-xs bg-[#EFE9DF] text-[#4A4237] font-mono uppercase text-[10px] tracking-wider">
-              {property.status}
-            </span>
-            <span className="text-[#8C8274]">Reference ID: {property.id}</span>
-          </div>
-
+        <div className="flex items-center gap-4 text-sm text-muted">
+          <span className="text-ink font-medium">{property.status}</span>
+          <span className="font-outlier text-xs num">Ref: {property.id}</span>
         </div>
       </div>
 
-      {/* Property Title & Header Bar */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="space-y-2">
-            <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-xs bg-[#1E1E1E] text-white text-[10px] uppercase font-mono tracking-widest">
-                {property.type}
-              </span>
-              <span className="text-xs text-[#7A7165] font-light">
-                {property.neighborhood}, Pune
-              </span>
-            </div>
+      {/* Title & Price Header */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+        <div className="lg:col-span-8 space-y-3">
+          <h1 className="font-display text-display-s text-ink">
+            {property.title}
+          </h1>
+          <p className="lead text-ink-2">
+            {property.type} in {property.neighborhood}, Pune: {property.tagline.charAt(0).toLowerCase() + property.tagline.slice(1)}
+          </p>
+        </div>
 
-            <h1 className="font-serif-heading text-3xl sm:text-4xl md:text-5xl text-[#1A1A1A] tracking-tight">
-              {property.title}
-            </h1>
+        <div className="lg:col-span-4 lg:text-right space-y-1">
+          <p className="text-sm text-muted">Offered at</p>
+          <p className="font-display text-section text-ink num">
+            {property.price}
+          </p>
+          <p className="text-xs text-muted">
+            Inclusive of designated bays and amenities
+          </p>
+        </div>
+      </div>
 
-            <p className="text-sm md:text-base text-[#61574B] font-light max-w-2xl">
-              {property.tagline}
+      {/* 1. Architectural Gallery */}
+      <section className="space-y-4">
+        <div className="relative aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden bg-paper-2 border border-rule">
+          <img
+            src={property.images[activeImageIndex]}
+            alt={`${property.title}, view ${activeImageIndex + 1}`}
+            width="1600"
+            height="900"
+            className="w-full h-full object-cover"
+          />
+
+          <div className="absolute top-4 left-4 px-3 py-1.5 bg-ink text-paper text-xs font-outlier num border border-ink">
+            {activeImageIndex + 1} / {property.images.length}
+          </div>
+
+          <div className="absolute inset-y-0 inset-x-4 flex items-center justify-between pointer-events-none">
+            <button
+              type="button"
+              onClick={() => setActiveImageIndex((prev) => (prev === 0 ? property.images.length - 1 : prev - 1))}
+              className="w-11 h-11 bg-paper text-ink border border-ink hover:bg-paper-2 flex items-center justify-center pointer-events-auto transition-colors"
+              aria-label="Previous image"
+            >
+              <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveImageIndex((prev) => (prev === property.images.length - 1 ? 0 : prev + 1))}
+              className="w-11 h-11 bg-paper text-ink border border-ink hover:bg-paper-2 flex items-center justify-center pointer-events-auto transition-colors"
+              aria-label="Next image"
+            >
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-5 gap-3">
+          {property.images.map((img, idx) => (
+            <button
+              key={idx}
+              type="button"
+              onClick={() => setActiveImageIndex(idx)}
+              className={`relative aspect-[16/10] overflow-hidden border transition-opacity ${
+                activeImageIndex === idx
+                  ? 'border-ink opacity-100 outline-2 -outline-offset-2 outline-ink'
+                  : 'border-rule opacity-75 hover:opacity-100'
+              }`}
+              aria-label={`Select view ${idx + 1}`}
+            >
+              <img
+                src={img}
+                alt={`Thumbnail ${idx + 1}`}
+                width="320"
+                height="200"
+                className="w-full h-full object-cover"
+              />
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {/* 2. Specifications Ruled Strip */}
+      <section aria-label="Property specifications">
+        <dl className="rule--double border-b border-rule grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-y sm:divide-y-0 sm:divide-x divide-rule">
+          <div className="py-5 px-4">
+            <dt className="text-xs text-muted">Bedrooms</dt>
+            <dd className="font-outlier text-md text-ink num mt-1">{property.specs.bedrooms} suites</dd>
+          </div>
+          <div className="py-5 px-4">
+            <dt className="text-xs text-muted">Bathrooms</dt>
+            <dd className="font-outlier text-md text-ink num mt-1">{property.specs.bathrooms} baths</dd>
+          </div>
+          <div className="py-5 px-4">
+            <dt className="text-xs text-muted">Living area</dt>
+            <dd className="font-outlier text-md text-ink num mt-1">{property.specs.area}</dd>
+          </div>
+          <div className="py-5 px-4">
+            <dt className="text-xs text-muted">Parking</dt>
+            <dd className="font-outlier text-md text-ink num mt-1">{property.specs.parking}</dd>
+          </div>
+          <div className="py-5 px-4">
+            <dt className="text-xs text-muted">Elevation</dt>
+            <dd className="text-sm font-medium text-ink mt-1">{property.specs.floor}</dd>
+          </div>
+          <div className="py-5 px-4">
+            <dt className="text-xs text-muted">Completion</dt>
+            <dd className="font-outlier text-md text-ink num mt-1">{property.specs.yearBuilt}</dd>
+          </div>
+        </dl>
+      </section>
+
+      {/* 3. Architectural Narrative & Advisor Desk */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div className="lg:col-span-8 space-y-12 min-w-0">
+          <div className="space-y-4">
+            <h2 className="font-display text-section text-ink">
+              Architectural narrative
+            </h2>
+            <p className="text-ink-2 max-w-[65ch]">
+              {property.description}
             </p>
           </div>
 
-          <div className="text-left md:text-right">
-            <span className="text-xs uppercase font-mono tracking-wider text-[#736A5E] block">
-              Offered At
-            </span>
-            <span className="font-serif-heading text-3xl sm:text-4xl text-[#1A1A1A] font-normal">
-              {property.price}
-            </span>
-            <span className="text-[11px] text-[#8C8274] block mt-0.5 font-light">
-              Inclusive of designated bays & amenities
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* 1. LARGE IMAGE GALLERY */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="space-y-4">
-          
-          {/* Main Selected Image Stage */}
-          <div className="relative aspect-[16/9] sm:aspect-[21/9] w-full rounded-sm overflow-hidden bg-[#24211D] border border-[#DDD5CA] shadow-sm">
-            <img
-              src={property.images[activeImageIndex]}
-              alt={`${property.title} - View ${activeImageIndex + 1}`}
-              className="w-full h-full object-cover transition-all duration-500"
-            />
-            
-            <div className="absolute top-4 left-4 px-3 py-1 rounded-xs bg-black/60 backdrop-blur-xs text-white text-xs font-mono">
-              View {activeImageIndex + 1} of {property.images.length}
-            </div>
-
-            {/* In-image navigation arrows */}
-            <div className="absolute inset-y-0 inset-x-4 flex items-center justify-between pointer-events-none">
-              <button
-                type="button"
-                onClick={() => setActiveImageIndex((prev) => (prev === 0 ? property.images.length - 1 : prev - 1))}
-                className="w-10 h-10 rounded-full bg-black/60 hover:bg-black/85 text-white flex items-center justify-center pointer-events-auto transition-colors"
-                aria-label="Previous image"
-              >
-                <ArrowLeft className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveImageIndex((prev) => (prev === property.images.length - 1 ? 0 : prev + 1))}
-                className="w-10 h-10 rounded-full bg-black/60 hover:bg-black/85 text-white flex items-center justify-center pointer-events-auto transition-colors"
-                aria-label="Next image"
-              >
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-
-          {/* Thumbnail Selector Strip */}
-          <div className="grid grid-cols-5 gap-3">
-            {property.images.map((img, idx) => (
-              <button
-                key={idx}
-                type="button"
-                onClick={() => setActiveImageIndex(idx)}
-                className={`relative aspect-[16/10] rounded-xs overflow-hidden border transition-all ${
-                  activeImageIndex === idx
-                    ? 'border-[#1E1E1E] ring-2 ring-[#1E1E1E]/80 opacity-100'
-                    : 'border-[#DDD5CA] opacity-70 hover:opacity-100'
-                }`}
-              >
-                <img
-                  src={img}
-                  alt={`Thumbnail ${idx + 1}`}
-                  className="w-full h-full object-cover"
-                />
-              </button>
-            ))}
-          </div>
-
-        </div>
-      </section>
-
-      {/* 2. SPECIFICATIONS SUMMARY BAR */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-[#FAF8F5] border border-[#DDD5CA] rounded-sm p-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 text-center">
-          
-          <div className="space-y-1">
-            <span className="text-[11px] uppercase font-mono tracking-wider text-[#7A7164] block">Bedrooms</span>
-            <div className="flex items-center justify-center gap-1.5 font-medium text-[#1A1A1A] text-base">
-              <Bed className="w-4 h-4 text-[#8C7E6D]" />
-              <span>{property.specs.bedrooms} Suites</span>
-            </div>
-          </div>
-
-          <div className="space-y-1">
-            <span className="text-[11px] uppercase font-mono tracking-wider text-[#7A7164] block">Bathrooms</span>
-            <div className="flex items-center justify-center gap-1.5 font-medium text-[#1A1A1A] text-base">
-              <Bath className="w-4 h-4 text-[#8C7E6D]" />
-              <span>{property.specs.bathrooms} Baths</span>
-            </div>
-          </div>
-
-          <div className="space-y-1">
-            <span className="text-[11px] uppercase font-mono tracking-wider text-[#7A7164] block">Living Area</span>
-            <div className="flex items-center justify-center gap-1.5 font-medium text-[#1A1A1A] text-base">
-              <Maximize2 className="w-4 h-4 text-[#8C7E6D]" />
-              <span>{property.specs.area}</span>
-            </div>
-          </div>
-
-          <div className="space-y-1">
-            <span className="text-[11px] uppercase font-mono tracking-wider text-[#7A7164] block">Parking</span>
-            <div className="flex items-center justify-center gap-1.5 font-medium text-[#1A1A1A] text-base">
-              <Car className="w-4 h-4 text-[#8C7E6D]" />
-              <span>{property.specs.parking}</span>
-            </div>
-          </div>
-
-          <div className="space-y-1">
-            <span className="text-[11px] uppercase font-mono tracking-wider text-[#7A7164] block">Elevation</span>
-            <div className="flex items-center justify-center gap-1.5 font-medium text-[#1A1A1A] text-base">
-              <Layers className="w-4 h-4 text-[#8C7E6D]" />
-              <span className="truncate">{property.specs.floor}</span>
-            </div>
-          </div>
-
-          <div className="space-y-1">
-            <span className="text-[11px] uppercase font-mono tracking-wider text-[#7A7164] block">Completion</span>
-            <div className="flex items-center justify-center gap-1.5 font-medium text-[#1A1A1A] text-base">
-              <Calendar className="w-4 h-4 text-[#8C7E6D]" />
-              <span>{property.specs.yearBuilt}</span>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      {/* 3. NARRATIVE DESCRIPTION & AMENITIES VS INQUIRY FORM */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-          
-          {/* Left Column: Description & Amenities (8 cols) */}
-          <div className="lg:col-span-8 space-y-12">
-            
-            {/* Editorial Description */}
-            <div className="space-y-4">
-              <h2 className="font-serif-heading text-2xl sm:text-3xl text-[#1A1A1A]">
-                Architectural Narrative
-              </h2>
-              <div className="text-sm md:text-base text-[#4F463B] font-light leading-relaxed space-y-4">
-                <p>{property.description}</p>
-              </div>
-            </div>
-
-            {/* Bespoke Amenities Grid */}
-            <div className="space-y-4 pt-6 border-t border-[#ECE6DE]">
-              <h3 className="font-serif-heading text-xl sm:text-2xl text-[#1A1A1A]">
-                Finishes & Features
-              </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                {property.amenities.map((amenity, i) => (
-                  <div
-                    key={i}
-                    className="flex items-center gap-3 p-3.5 bg-[#FAF8F5] border border-[#DDD5CA] rounded-xs text-xs text-[#383228]"
-                  >
-                    <Check className="w-4 h-4 text-[#8A7966] shrink-0" />
-                    <span>{amenity}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* 4. DEDICATED CINEMATIC PROPERTY VIDEO PLAYER */}
-            <div className="space-y-4 pt-8 border-t border-[#ECE6DE]">
-              <div className="flex items-center justify-between">
-                <div>
-                  <span className="text-xs uppercase font-mono tracking-widest text-[#786F62] block mb-1">
-                    MOTION EXPLORATION
-                  </span>
-                  <h3 className="font-serif-heading text-2xl text-[#1A1A1A]">
-                    Cinematic Property Film
-                  </h3>
-                </div>
-                <div className="flex items-center gap-1.5 text-xs text-[#706657]">
-                  <Film className="w-4 h-4 text-[#8F816F]" />
-                  <span>4K Video Stream</span>
-                </div>
-              </div>
-
-              <CinematicVideoPlayer
-                video={property.cinematicVideo}
-                propertyTitle={property.title}
-                posterImage={property.images[0]}
-              />
-            </div>
-
-          </div>
-
-          {/* Right Column: Private Client Advisor & Viewing Request (4 cols) */}
-          <div className="lg:col-span-4 space-y-6">
-            
-            {/* Agent Profile Card */}
-            <div className="bg-[#FAF8F5] border border-[#DDD5CA] rounded-sm p-6 space-y-6 sticky top-28 shadow-2xs">
-              
-              <div>
-                <span className="text-[10px] uppercase font-mono tracking-widest text-[#7A7165] block mb-2">
-                  DISCREET REPRESENTATION
-                </span>
-                <div className="flex items-center gap-4">
-                  <img
-                    src={property.agent.avatar}
-                    alt={property.agent.name}
-                    className="w-14 h-14 rounded-full object-cover border border-[#DDD5CA]"
-                  />
-                  <div>
-                    <h4 className="text-base font-semibold text-[#1F1B16]">{property.agent.name}</h4>
-                    <p className="text-xs text-[#736A5D] font-light">{property.agent.title}</p>
-                    <p className="text-xs text-[#8C8172] font-mono mt-0.5">{property.agent.phone}</p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Inquiry Form */}
-              <div className="pt-4 border-t border-[#ECE6DE]">
-                <h5 className="text-xs uppercase font-mono tracking-wider font-semibold text-[#3D362C] mb-3">
-                  Schedule Private Viewing
-                </h5>
-
-                {inquirySubmitted ? (
-                  <div className="p-4 bg-[#F2EDE5] border border-[#DDD5CA] rounded-xs text-xs text-[#423C32] space-y-2">
-                    <div className="flex items-center gap-1.5 text-emerald-800 font-semibold">
-                      <Check className="w-4 h-4" />
-                      <span>Inquiry Dispatched</span>
-                    </div>
-                    <p className="font-light leading-relaxed">
-                      Thank you. {property.agent.name} will contact you shortly to coordinate your confidential walkthrough of {property.title}.
-                    </p>
-                  </div>
-                ) : (
-                  <form onSubmit={handleInquirySubmit} className="space-y-3 text-xs">
-                    <div>
-                      <label className="block text-[#665D50] mb-1 font-light">Full Name</label>
-                      <input
-                        type="text"
-                        required
-                        value={inquiryName}
-                        onChange={(e) => setInquiryName(e.target.value)}
-                        placeholder="e.g. Vikram Singhania"
-                        className="w-full p-2.5 bg-[#F7F4EE] border border-[#DDD5CA] rounded-xs text-[#1E1E1E] focus:outline-none focus:border-[#1E1E1E]"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-[#665D50] mb-1 font-light">Email Address</label>
-                      <input
-                        type="email"
-                        required
-                        value={inquiryEmail}
-                        onChange={(e) => setInquiryEmail(e.target.value)}
-                        placeholder="v.singhania@domain.com"
-                        className="w-full p-2.5 bg-[#F7F4EE] border border-[#DDD5CA] rounded-xs text-[#1E1E1E] focus:outline-none focus:border-[#1E1E1E]"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-[#665D50] mb-1 font-light">Direct Phone</label>
-                      <input
-                        type="tel"
-                        required
-                        value={inquiryPhone}
-                        onChange={(e) => setInquiryPhone(e.target.value)}
-                        placeholder="+91 98220 XXXXX"
-                        className="w-full p-2.5 bg-[#F7F4EE] border border-[#DDD5CA] rounded-xs text-[#1E1E1E] focus:outline-none focus:border-[#1E1E1E]"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-[#665D50] mb-1 font-light">Confidential Notes</label>
-                      <textarea
-                        rows={3}
-                        value={inquiryMessage}
-                        onChange={(e) => setInquiryMessage(e.target.value)}
-                        className="w-full p-2.5 bg-[#F7F4EE] border border-[#DDD5CA] rounded-xs text-[#1E1E1E] focus:outline-none focus:border-[#1E1E1E]"
-                      />
-                    </div>
-
-                    <button
-                      type="submit"
-                      className="w-full py-3 bg-[#1E1E1E] hover:bg-[#333333] text-white rounded-xs text-xs uppercase tracking-widest font-medium transition-colors flex items-center justify-center gap-1.5"
-                    >
-                      <Send className="w-3.5 h-3.5" />
-                      <span>Submit Viewing Request</span>
-                    </button>
-                  </form>
-                )}
-              </div>
-
-              {/* Security note */}
-              <div className="pt-2 flex items-center gap-2 text-[11px] text-[#7A7164] font-light">
-                <ShieldCheck className="w-4 h-4 text-[#8C7E6C] shrink-0" />
-                <span>NDA & private client discretion observed.</span>
-              </div>
-
-            </div>
-
-          </div>
-
-        </div>
-      </section>
-
-      {/* 5. SIMILAR RESIDENCES SECTION */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 border-t border-[#ECE6DE]">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <div>
-            <span className="text-xs uppercase font-mono tracking-widest text-[#786F62] block mb-1">
-              PARALLEL SELECTIONS
-            </span>
-            <h3 className="font-serif-heading text-2xl sm:text-3xl text-[#1A1A1A]">
-              Similar Residences in Pune
+          <div className="space-y-6 pt-8 border-t border-rule">
+            <h3 className="font-display text-title text-ink">
+              Finishes and features
             </h3>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 border-t border-rule list-none p-0 m-0">
+              {property.amenities.map((amenity, i) => (
+                <li
+                  key={i}
+                  className="flex items-start gap-3 py-3.5 pr-4 border-b border-rule text-sm text-ink-2"
+                >
+                  <Check className="w-4 h-4 text-ink shrink-0 mt-0.5" aria-hidden="true" />
+                  <span>{amenity}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-          <Link
-            to="/properties"
-            className="text-xs uppercase tracking-wider font-medium text-[#1E1E1E] hover:text-[#574B3B] transition-colors"
-          >
-            Explore All Residences →
+
+          <div className="space-y-6 pt-8 border-t border-rule">
+            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+              <h3 className="font-display text-title text-ink">
+                Cinematic property film
+              </h3>
+              <span className="font-outlier text-xs text-muted num">4K stream</span>
+            </div>
+
+            <CinematicVideoPlayer
+              video={property.cinematicVideo}
+              propertyTitle={property.title}
+              posterImage={property.images[0]}
+            />
+          </div>
+        </div>
+
+        {/* Advisor & Viewing Request Column */}
+        <aside className="lg:col-span-4 min-w-0">
+          <div className="bg-paper-2 border border-rule p-6 space-y-6 sticky top-24">
+            <div className="space-y-1 pb-6 border-b border-rule">
+              <h3 className="font-display text-title text-ink">{property.agent.name}</h3>
+              <p className="text-sm text-ink-2">{property.agent.title}</p>
+              <p className="font-outlier text-sm text-ink num pt-1">{property.agent.phone}</p>
+            </div>
+
+            <div className="space-y-4">
+              <h4 className="text-sm font-medium text-ink">
+                Schedule private viewing
+              </h4>
+
+              <form onSubmit={handleInquirySubmit} data-endpoint="" noValidate className="space-y-4">
+                <div>
+                  <label htmlFor="detail-name" className="block text-sm text-muted mb-1">Full name</label>
+                  <input
+                    id="detail-name"
+                    name="name"
+                    type="text"
+                    required
+                    value={inquiryName}
+                    onChange={(e) => setInquiryName(e.target.value)}
+                    placeholder="Vikram Singhania"
+                    className="field-control"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="detail-email" className="block text-sm text-muted mb-1">Email address</label>
+                  <input
+                    id="detail-email"
+                    name="email"
+                    type="email"
+                    required
+                    value={inquiryEmail}
+                    onChange={(e) => setInquiryEmail(e.target.value)}
+                    placeholder="name@example.com"
+                    className="field-control"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="detail-phone" className="block text-sm text-muted mb-1">Direct phone</label>
+                  <input
+                    id="detail-phone"
+                    name="phone"
+                    type="tel"
+                    required
+                    value={inquiryPhone}
+                    onChange={(e) => setInquiryPhone(e.target.value)}
+                    placeholder="+91 98220 00000"
+                    className="field-control"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="detail-notes" className="block text-sm text-muted mb-1">Confidential notes</label>
+                  <textarea
+                    id="detail-notes"
+                    name="message"
+                    rows={3}
+                    value={inquiryMessage}
+                    onChange={(e) => setInquiryMessage(e.target.value)}
+                    className="field-control"
+                  />
+                </div>
+
+                <button type="submit" className="btn btn--primary w-full">
+                  <Send className="w-4 h-4" aria-hidden="true" />
+                  <span>Submit viewing request</span>
+                </button>
+
+                <p className="min-h-[1lh] text-xs text-ink-2" aria-live="polite">
+                  {inquirySubmitted
+                    ? `Nothing was sent: this viewing form is not connected to a server yet. Call ${property.agent.name} on ${property.agent.phone}.`
+                    : ''}
+                </p>
+              </form>
+            </div>
+
+            <div className="pt-4 border-t border-rule flex items-center gap-2 text-xs text-muted">
+              <ShieldCheck className="w-4 h-4 text-ink shrink-0" aria-hidden="true" />
+              <span>NDA and private client discretion observed.</span>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      {/* 4. Similar Residences */}
+      <section className="pt-12 border-t border-rule space-y-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <h2 className="font-display text-section text-ink">
+            Similar residences in Pune
+          </h2>
+          <Link to="/properties" className="font-medium text-ink">
+            Explore all residences
           </Link>
         </div>
 
@@ -425,7 +329,6 @@ export default function PropertyDetailPage() {
           ))}
         </div>
       </section>
-
     </div>
   )
 }

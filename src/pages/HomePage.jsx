@@ -1,9 +1,10 @@
 import React, { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Search, MapPin, Building, IndianRupee, ArrowRight, Film, Sparkles, Compass, Shield, Award, Users, ChevronRight } from 'lucide-react'
+import { Search } from 'lucide-react'
 import { PROPERTIES, PUNE_NEIGHBORHOODS } from '../data/properties'
 import PropertyCard from '../components/PropertyCard'
 import CinematicVideoPlayer from '../components/CinematicVideoPlayer'
+import { useReveal } from '../utils/useReveal'
 
 export default function HomePage() {
   const navigate = useNavigate()
@@ -11,8 +12,10 @@ export default function HomePage() {
   const [selectedType, setSelectedType] = useState('All')
   const [selectedBudget, setSelectedBudget] = useState('All')
 
+  useReveal()
+
   const featuredProperties = PROPERTIES.filter(p => p.featured)
-  const premierFilmProperty = PROPERTIES[0] // The Vayu Sky Penthouse
+  const premierFilmProperty = PROPERTIES[0]
 
   const handleSearchSubmit = (e) => {
     e.preventDefault()
@@ -24,312 +27,299 @@ export default function HomePage() {
   }
 
   return (
-    <div className="space-y-24 md:space-y-32">
-      
-      {/* 1. HERO SECTION */}
-      <section className="relative min-h-[82vh] md:min-h-[88vh] flex items-center justify-center pt-10 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden">
-        
-        {/* Full-bleed background architectural imagery */}
-        <div className="absolute inset-0 z-0 bg-[#1A1816]">
+    <div>
+      {/* 1. HERO SECTION — Full-Bleed Poster Posture */}
+      <section className="poster-surface relative min-h-[calc(100dvh-72px)] flex items-end bg-ink border-b border-rule overflow-hidden">
+        {/* Background Architectural Plate (Sibling Layer 1) */}
+        <div
+          className="absolute inset-0 z-[1]"
+          data-slot="hero"
+          data-alt="Full-bleed architectural exterior of a luxury residence in Pune at dusk"
+        >
           <img
-            src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2400&q=85"
-            alt="Luxury modern architectural residence in Pune"
-            className="w-full h-full object-cover opacity-85 brightness-95"
+            src={premierFilmProperty.images[0]}
+            alt="Architectural residence in Baner Hills, Pune"
+            width="2400"
+            height="1600"
+            fetchPriority="high"
           />
-          {/* Subtle gradient scrim */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#141210] via-black/45 to-black/35" />
         </div>
 
-        {/* Hero Content */}
-        <div className="relative z-10 max-w-5xl mx-auto text-center space-y-8 pt-8">
-          
-          {/* Top tag */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[#FAF8F5] text-xs uppercase tracking-widest font-mono">
-            <Sparkles className="w-3.5 h-3.5 text-[#E3D9CC]" />
-            <span>Curated Fine Residences • Pune</span>
+        {/* Contrast Scrim from --color-ink (Sibling Layer 2) */}
+        <div className="hero-scrim absolute inset-0 z-[2] pointer-events-none" aria-hidden="true" />
+
+        {/* Hero Content Anchored Low and Left (Sibling Layer 3) */}
+        <div className="relative z-[3] container py-10 lg:py-14 space-y-6">
+          <div className="max-w-3xl space-y-4">
+            <h1 className="font-display text-display text-paper">
+              Pune penthouses and private courtyard villas.
+            </h1>
+
+            <p className="lead text-paper-2">
+              Six architectural mandates across Koregaon Park, Baner, Kharadi, and Hinjawadi.
+            </p>
           </div>
 
-          {/* Main Headline */}
-          <h1 className="font-serif-heading text-4xl sm:text-6xl md:text-7xl font-normal text-white tracking-tight leading-[1.12]">
-            Find a Place That{' '}
-            <span className="italic font-normal underline decoration-[#D8CFBE]/70 decoration-1 underline-offset-8">
-              Feels Like Home.
-            </span>
-          </h1>
-
-          <p className="max-w-2xl mx-auto text-base sm:text-lg md:text-xl text-[#E8E1D5] font-light leading-relaxed">
-            Discover architecturally distinct penthouses, private villas, and bespoke riverfront residences across Koregaon Park, Baner, Kharadi, and Hinjawadi.
-          </p>
-
-          {/* Property Search Bar */}
-          <div className="pt-4 max-w-4xl mx-auto">
-            <form
-              onSubmit={handleSearchSubmit}
-              className="bg-[#FAF8F5]/95 backdrop-blur-md p-3 sm:p-4 rounded-sm border border-[#DDD5CA] shadow-2xl grid grid-cols-1 sm:grid-cols-4 gap-3 text-left"
-            >
-              {/* Location Filter */}
-              <div className="p-2 sm:border-r border-[#E8E1D5]">
-                <label className="block text-[10px] uppercase font-mono tracking-wider text-[#736B5F] mb-1">
-                  Location
-                </label>
-                <select
-                  value={selectedLocation}
-                  onChange={(e) => setSelectedLocation(e.target.value)}
-                  className="w-full bg-transparent text-sm font-medium text-[#1E1E1E] focus:outline-none cursor-pointer"
-                >
-                  <option value="All">All Pune Enclaves</option>
-                  <option value="Koregaon Park">Koregaon Park</option>
-                  <option value="Baner">Baner</option>
-                  <option value="Kharadi">Kharadi</option>
-                  <option value="Hinjawadi">Hinjawadi</option>
-                </select>
-              </div>
-
-              {/* Property Type Filter */}
-              <div className="p-2 sm:border-r border-[#E8E1D5]">
-                <label className="block text-[10px] uppercase font-mono tracking-wider text-[#736B5F] mb-1">
-                  Property Type
-                </label>
-                <select
-                  value={selectedType}
-                  onChange={(e) => setSelectedType(e.target.value)}
-                  className="w-full bg-transparent text-sm font-medium text-[#1E1E1E] focus:outline-none cursor-pointer"
-                >
-                  <option value="All">All Architectural Types</option>
-                  <option value="Penthouse">Sky Penthouse</option>
-                  <option value="Villa">Private Villa</option>
-                  <option value="Duplex">Waterfront Duplex</option>
-                  <option value="Apartment">Garden Apartment</option>
-                </select>
-              </div>
-
-              {/* Budget Filter */}
-              <div className="p-2">
-                <label className="block text-[10px] uppercase font-mono tracking-wider text-[#736B5F] mb-1">
-                  Budget Range
-                </label>
-                <select
-                  value={selectedBudget}
-                  onChange={(e) => setSelectedBudget(e.target.value)}
-                  className="w-full bg-transparent text-sm font-medium text-[#1E1E1E] focus:outline-none cursor-pointer"
-                >
-                  <option value="All">Any Valuation</option>
-                  <option value="under-5cr">Under ₹5 Cr</option>
-                  <option value="5cr-10cr">₹5 Cr – ₹10 Cr</option>
-                  <option value="above-10cr">Above ₹10 Cr</option>
-                </select>
-              </div>
-
-              {/* Submit CTA */}
-              <div className="flex items-center">
-                <button
-                  type="submit"
-                  className="w-full h-full min-h-[46px] bg-[#1E1E1E] hover:bg-[#333333] text-white rounded-sm text-xs uppercase tracking-widest font-medium flex items-center justify-center gap-2 transition-colors shadow-sm"
-                >
-                  <Search className="w-3.5 h-3.5" />
-                  <span>Search Residences</span>
-                </button>
-              </div>
-            </form>
-          </div>
-
-        </div>
-
-      </section>
-
-      {/* 2. FEATURED RESIDENCES SECTION */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 pb-4 border-b border-[#ECE6DE]">
-          <div>
-            <span className="text-xs uppercase font-mono tracking-widest text-[#786F62] block mb-1">
-              CURATED PORTFOLIO
-            </span>
-            <h2 className="font-serif-heading text-3xl sm:text-4xl text-[#1A1A1A]">
-              Featured Properties
-            </h2>
-          </div>
-          <Link
-            to="/properties"
-            className="inline-flex items-center gap-1.5 text-xs uppercase tracking-wider font-medium text-[#1E1E1E] hover:text-[#5C5040] transition-colors"
+          <form
+            onSubmit={handleSearchSubmit}
+            className="bg-paper border border-rule rounded-card p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-end max-w-5xl"
           >
-            <span>View All Residences ({PROPERTIES.length})</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
-        </div>
+            <div className="lg:col-span-3">
+              <label htmlFor="hero-location" className="block text-sm font-medium text-muted mb-1">
+                Location
+              </label>
+              <select
+                id="hero-location"
+                value={selectedLocation}
+                onChange={(e) => setSelectedLocation(e.target.value)}
+                className="field-control"
+              >
+                <option value="All">All Pune enclaves</option>
+                <option value="Koregaon Park">Koregaon Park</option>
+                <option value="Baner">Baner</option>
+                <option value="Kharadi">Kharadi</option>
+                <option value="Hinjawadi">Hinjawadi</option>
+              </select>
+            </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {featuredProperties.map((property) => (
-            <PropertyCard key={property.id} property={property} />
-          ))}
+            <div className="lg:col-span-3">
+              <label htmlFor="hero-type" className="block text-sm font-medium text-muted mb-1">
+                Residence type
+              </label>
+              <select
+                id="hero-type"
+                value={selectedType}
+                onChange={(e) => setSelectedType(e.target.value)}
+                className="field-control"
+              >
+                <option value="All">All types</option>
+                <option value="Penthouse">Sky penthouse</option>
+                <option value="Villa">Private villa</option>
+                <option value="Duplex">Waterfront duplex</option>
+                <option value="Apartment">Garden apartment</option>
+              </select>
+            </div>
+
+            <div className="lg:col-span-3">
+              <label htmlFor="hero-budget" className="block text-sm font-medium text-muted mb-1">
+                Valuation
+              </label>
+              <select
+                id="hero-budget"
+                value={selectedBudget}
+                onChange={(e) => setSelectedBudget(e.target.value)}
+                className="field-control"
+              >
+                <option value="All">Any valuation</option>
+                <option value="under-5cr">Under ₹5 Cr</option>
+                <option value="5cr-10cr">₹5 Cr to ₹10 Cr</option>
+                <option value="above-10cr">Above ₹10 Cr</option>
+              </select>
+            </div>
+
+            <div className="lg:col-span-3 flex items-center gap-3">
+              <button type="submit" className="btn btn--primary w-full">
+                <Search className="w-4 h-4" aria-hidden="true" />
+                <span>Search residences</span>
+              </button>
+            </div>
+          </form>
+
+          <div className="flex flex-wrap items-center justify-between gap-4 text-sm text-paper-2">
+            <Link to="/contact" className="btn btn--poster min-h-[44px] px-4">
+              Schedule private consultation
+            </Link>
+            <span className="num">
+              Featured plate: The Vayu Sky Penthouse, Baner Hills
+            </span>
+          </div>
         </div>
       </section>
 
-      {/* 3. CINEMATIC PROPERTY FILMS SECTION */}
-      <section id="cinematic-films" className="bg-[#1C1A18] text-[#FAF8F5] py-20 md:py-28 scroll-mt-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            
-            {/* Film narrative column */}
-            <div className="lg:col-span-5 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[#E3D9CC] text-[11px] font-mono uppercase tracking-widest border border-white/10">
-                <Film className="w-3.5 h-3.5" />
-                <span>Cinematic Property Films</span>
-              </div>
-
-              <h2 className="font-serif-heading text-3xl sm:text-4xl md:text-5xl font-normal leading-tight text-white">
-                Experience Architecture in Motion
+      {/* 2. SELECTED RESIDENCES — Grid Composition */}
+      <section className="py-[var(--section-gap-s)] border-b border-rule">
+        <div className="container space-y-12">
+          <div
+            className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-6 border-b border-rule"
+            data-reveal=""
+            style={{ '--i': 0 }}
+          >
+            <div className="lg:col-span-6">
+              <h2 className="font-display text-section text-ink">
+                Three flagship Pune mandates
               </h2>
-
-              <p className="text-sm sm:text-base text-[#D4C8B8] font-light leading-relaxed">
-                Static photos cannot capture the way evening light filters through double-height glass or how breezes sweep across a private sky terrace. Aevora produces studio-grade architectural films for our flagship estates.
+            </div>
+            <div className="lg:col-span-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <p className="text-ink-2 max-w-md">
+                Three flagship mandates chosen for proportion, daylight, and material permanence.
               </p>
-
-              <div className="pt-2 space-y-3 border-t border-white/10 text-xs text-[#BCB0A0]">
-                <div className="flex items-center justify-between">
-                  <span>Featured Film:</span>
-                  <span className="font-medium text-white">{premierFilmProperty.title}</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span>Location:</span>
-                  <span className="font-medium text-white">{premierFilmProperty.location}</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span>Camera Direction:</span>
-                  <span className="font-medium text-white">{premierFilmProperty.cinematicVideo.filmStyle}</span>
-                </div>
-              </div>
-
-              <div className="pt-4">
-                <Link
-                  to={`/properties/${premierFilmProperty.id}`}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 bg-white text-[#1A1A1A] hover:bg-[#EAE4DC] text-xs uppercase tracking-widest font-medium transition-colors rounded-sm"
-                >
-                  <span>Explore Featured Residence</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
+              <Link to="/properties" className="font-medium text-ink whitespace-nowrap">
+                View all residences ({PROPERTIES.length})
+              </Link>
             </div>
-
-            {/* Video Player Column */}
-            <div className="lg:col-span-7">
-              <CinematicVideoPlayer
-                video={premierFilmProperty.cinematicVideo}
-                propertyTitle={premierFilmProperty.title}
-                posterImage={premierFilmProperty.images[0]}
-              />
-            </div>
-
           </div>
 
-        </div>
-      </section>
-
-      {/* 4. EXPLORE BY LOCATION (PUNE NEIGHBORHOODS) */}
-      <section id="neighborhoods" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-24">
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="text-xs uppercase font-mono tracking-widest text-[#786F62] block mb-1">
-            PUNE LOCALES
-          </span>
-          <h2 className="font-serif-heading text-3xl sm:text-4xl text-[#1A1A1A]">
-            Explore by Neighborhood
-          </h2>
-          <p className="text-sm text-[#665D50] font-light mt-2">
-            Each enclave possesses a distinct architectural rhythm, from historic banyan-canopied avenues to elevated skyline terraces.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {PUNE_NEIGHBORHOODS.map((nh) => (
-            <Link
-              key={nh.id}
-              to={`/properties?location=${encodeURIComponent(nh.name)}`}
-              className="group relative rounded-sm overflow-hidden aspect-[4/5] bg-[#24211D] border border-[#DDD5CA] shadow-2xs"
-            >
-              <img
-                src={nh.image}
-                alt={nh.name}
-                className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 opacity-85"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#141210]/90 via-[#141210]/30 to-transparent" />
-
-              <div className="absolute bottom-0 inset-x-0 p-5 text-white flex flex-col justify-end space-y-1">
-                <span className="text-[10px] uppercase font-mono tracking-widest text-[#E3D9CC]">
-                  {nh.avgPrice}
-                </span>
-                <h3 className="font-serif-heading text-2xl font-normal text-white">
-                  {nh.name}
-                </h3>
-                <p className="text-xs text-[#DDD5CA] font-light line-clamp-2 pt-1 leading-snug">
-                  {nh.description}
-                </p>
-                <div className="pt-2 flex items-center justify-between text-[11px] text-[#EBE4D8] font-medium">
-                  <span>{nh.propertiesCount} Curated Homes</span>
-                  <ChevronRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-                </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {featuredProperties.map((property, index) => (
+              <div key={property.id} data-reveal="" style={{ '--i': index + 1 }} className="min-w-0">
+                <PropertyCard property={property} />
               </div>
-            </Link>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* 5. ABOUT AEVORA PHILOSOPHY */}
-      <section className="bg-[#F4EFE9] border-y border-[#ECE6DE] py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mx-auto text-center space-y-6">
-            <span className="text-xs uppercase font-mono tracking-widest text-[#786F62]">
-              THE AEVORA STANDARD
-            </span>
-            <h2 className="font-serif-heading text-3xl sm:text-4xl text-[#1A1A1A] leading-snug">
-              "We represent only homes where architecture, light, and materiality achieve harmony."
+      {/* 3. ARCHITECTURAL FILM — Split Studio on Ink Band */}
+      <section id="cinematic-films" className="band-ink py-[var(--section-gap)] scroll-mt-24">
+        <div className="container grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="lg:col-span-5 space-y-6 min-w-0" data-reveal="" style={{ '--i': 0 }}>
+            <h2 className="font-display text-section text-paper">
+              Flagship estates on film
             </h2>
-            <p className="text-sm text-[#61574A] font-light leading-relaxed">
-              Founded in Pune, Aevora bridges world-class architectural appreciation with discreet client advisory. We eschew commodified property portals in favor of bespoke storytelling, high-resolution visual curation, and cinematic spatial experiences.
+
+            <p className="text-paper-3">
+              Still frames miss how afternoon light crosses travertine or how breezes move across a sky terrace. Every flagship mandate carries a studio film.
             </p>
 
-            <div className="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-6 text-left">
-              <div className="p-4 bg-[#FAF8F5] border border-[#DDD5CA] rounded-xs space-y-1.5">
-                <Award className="w-5 h-5 text-[#8C7E6D]" />
-                <h4 className="text-sm font-semibold text-[#1F1B16]">Architectural Merit</h4>
-                <p className="text-xs text-[#6B6154] font-light">Every listing undergoes rigorous spatial and design assessment.</p>
+            <dl className="border-t border-ink-2 divide-y divide-ink-2 text-sm">
+              <div className="py-3 flex items-baseline justify-between gap-4">
+                <dt className="text-paper-3">Featured film</dt>
+                <dd className="font-medium text-paper text-right">{premierFilmProperty.title}</dd>
               </div>
+              <div className="py-3 flex items-baseline justify-between gap-4">
+                <dt className="text-paper-3">Location</dt>
+                <dd className="font-medium text-paper text-right">{premierFilmProperty.location}</dd>
+              </div>
+              <div className="py-3 flex items-baseline justify-between gap-4">
+                <dt className="text-paper-3">Direction</dt>
+                <dd className="font-medium text-paper text-right">{premierFilmProperty.cinematicVideo.filmStyle}</dd>
+              </div>
+            </dl>
 
-              <div className="p-4 bg-[#FAF8F5] border border-[#DDD5CA] rounded-xs space-y-1.5">
-                <Shield className="w-5 h-5 text-[#8C7E6D]" />
-                <h4 className="text-sm font-semibold text-[#1F1B16]">Discreet Representation</h4>
-                <p className="text-xs text-[#6B6154] font-light">Confidential acquisitions and private viewing protocols.</p>
-              </div>
+            <div className="pt-2">
+              <Link
+                to={`/properties/${premierFilmProperty.id}`}
+                className="btn btn--inverted"
+              >
+                Explore featured residence
+              </Link>
+            </div>
+          </div>
 
-              <div className="p-4 bg-[#FAF8F5] border border-[#DDD5CA] rounded-xs space-y-1.5">
-                <Film className="w-5 h-5 text-[#8C7E6D]" />
-                <h4 className="text-sm font-semibold text-[#1F1B16]">Cinematic Storytelling</h4>
-                <p className="text-xs text-[#6B6154] font-light">Capturing natural light, airflow, and volumetric scale.</p>
-              </div>
+          <div className="lg:col-span-7 min-w-0" data-reveal="" style={{ '--i': 1 }}>
+            <CinematicVideoPlayer
+              video={premierFilmProperty.cinematicVideo}
+              propertyTitle={premierFilmProperty.title}
+              posterImage={premierFilmProperty.images[0]}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* 4. PUNE NEIGHBORHOODS — Ruled Rows */}
+      <section id="neighborhoods" className="py-[var(--section-gap)] border-b border-rule scroll-mt-24">
+        <div className="container space-y-12">
+          <div
+            className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end"
+            data-reveal=""
+            style={{ '--i': 0 }}
+          >
+            <div className="lg:col-span-6">
+              <h2 className="font-display text-section text-ink">
+                Pune neighborhoods
+              </h2>
+            </div>
+            <div className="lg:col-span-6">
+              <p className="lead text-ink-2">
+                Four enclaves with distinct topography, from banyan canopies to hillside terraces.
+              </p>
+            </div>
+          </div>
+
+          <div className="rule--double divide-y divide-rule border-b border-rule">
+            {PUNE_NEIGHBORHOODS.map((nh, index) => (
+              <Link
+                key={nh.id}
+                to={`/properties?location=${encodeURIComponent(nh.name)}`}
+                data-reveal=""
+                style={{ '--i': index + 1 }}
+                className="py-6 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-baseline no-underline hover:bg-paper-2 px-2 -mx-2 transition-colors"
+              >
+                <div className="md:col-span-4">
+                  <h3 className="font-display text-title text-ink">
+                    {nh.name}
+                  </h3>
+                </div>
+
+                <div className="md:col-span-3 flex items-baseline gap-4 text-sm">
+                  <span className="font-outlier text-ink num">{nh.avgPrice}</span>
+                  <span className="text-muted num">{nh.propertiesCount} homes</span>
+                </div>
+
+                <div className="md:col-span-5">
+                  <p className="text-sm text-ink-2">
+                    {nh.description}
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. THE AEVORA STANDARD — Statement with Guide Rule */}
+      <section className="py-[var(--section-gap-s)] bg-paper-2 border-b border-rule">
+        <div className="container space-y-12">
+          <div className="border-t border-guide pt-8 space-y-6" data-reveal="" style={{ '--i': 0 }}>
+            <blockquote className="font-display text-display-s text-ink max-w-4xl">
+              “We represent only homes where architecture, light, and materiality achieve harmony.”
+            </blockquote>
+            <p className="text-ink-2 max-w-2xl">
+              Founded in Pune, Aevora replaces commodified portals with architectural assessment, private representation, and studio cinema.
+            </p>
+          </div>
+
+          <div className="border-t border-rule grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-rule">
+            <div className="py-6 md:pr-8 space-y-2" data-reveal="" style={{ '--i': 1 }}>
+              <h3 className="font-display text-title text-ink">Architectural merit</h3>
+              <p className="text-sm text-ink-2">
+                Every mandate is reviewed for daylight, cross-ventilation, and structural craft.
+              </p>
+            </div>
+            <div className="py-6 md:px-8 space-y-2" data-reveal="" style={{ '--i': 2 }}>
+              <h3 className="font-display text-title text-ink">Discreet representation</h3>
+              <p className="text-sm text-ink-2">
+                Confidential acquisitions and private viewing protocols for buyers and owners.
+              </p>
+            </div>
+            <div className="py-6 md:pl-8 space-y-2" data-reveal="" style={{ '--i': 3 }}>
+              <h3 className="font-display text-title text-ink">Cinematic storytelling</h3>
+              <p className="text-sm text-ink-2">
+                Commissioned films document spatial scale, acoustics, and transitions across the day.
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 6. PRIVATE CONSULTATION CTA */}
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-8 text-center space-y-6">
-        <h2 className="font-serif-heading text-3xl sm:text-4xl text-[#1A1A1A]">
-          Seeking an Exceptional Residence in Pune?
-        </h2>
-        <p className="text-sm text-[#665D50] max-w-xl mx-auto font-light leading-relaxed">
-          Our private client advisors maintain off-market relationships with distinguished homeowners across Koregaon Park and Baner Hills.
-        </p>
-        <div>
-          <Link
-            to="/contact"
-            className="inline-flex items-center gap-2 px-8 py-4 bg-[#1E1E1E] hover:bg-[#333333] text-white text-xs uppercase tracking-widest font-medium transition-colors rounded-sm shadow-xs"
-          >
-            <span>Schedule Private Consultation</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
+      {/* 6. PRIVATE CONSULTATION CLOSE */}
+      <section className="py-[var(--section-gap-s)]">
+        <div className="container grid grid-cols-1 lg:grid-cols-12 gap-8 items-center" data-reveal="" style={{ '--i': 0 }}>
+          <div className="lg:col-span-8 space-y-4">
+            <h2 className="font-display text-section text-ink">
+              Seeking a residence in Pune?
+            </h2>
+            <p className="lead text-ink-2">
+              Our advisors maintain off-market mandates across Koregaon Park and Baner Hills.
+            </p>
+          </div>
+          <div className="lg:col-span-4 lg:text-right">
+            <Link to="/contact" className="btn btn--secondary">
+              Schedule private consultation
+            </Link>
+          </div>
         </div>
       </section>
-
     </div>
   )
 }

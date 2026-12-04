@@ -1,0 +1,29 @@
+{
+  "scanned": "2026-12-04",
+  "findings": {
+    "fonts": "Playfair Display + Plus Jakarta Sans (index.html:11, src/index.css:5-12)",
+    "palette": "Warm parchment #FAF8F5, #1E1E1E/#1A1A1A ink, #DDD5CA/#ECE6DE borders, #F4EFE9 surface (index.html:13, src/index.css:5-26); unused starter src/style.css",
+    "motion": "Tailwind CSS transitions only; no motion library (package.json:11-22)",
+    "spacing": "Tailwind CSS v4 (@tailwindcss/vite, vite.config.js:8, src/index.css:1)",
+    "framework": "React 19.3.1 + Vite 8.3.4 + react-router-dom 7.18.4 (package.json:13-22)",
+    "routes": [
+      { "route": "/", "file": "src/pages/HomePage.jsx", "scope": "page" },
+      { "route": "/properties", "file": "src/pages/PropertiesPage.jsx", "scope": "page" },
+      { "route": "/properties/:id", "file": "src/pages/PropertyDetailPage.jsx", "scope": "page" },
+      { "route": "/about", "file": "src/pages/AboutPage.jsx", "scope": "page" },
+      { "route": "/contact", "file": "src/pages/ContactPage.jsx", "scope": "page" }
+    ]
+  },
+  "preserve": [
+    "AEVORA brand wordmark and architectural emblem (src/components/Logo.jsx)",
+    "Existing routes, property catalogue data, search/filter logic, forms, and cinematic video components",
+    "Warm editorial real-estate identity unless replaced at full/restyle depth"
+  ],
+  "introduce": [
+    "tokens.css and base.css with :root design tokens and Hallmark stamp",
+    "Hallmark Floor and Reflex compliance (remove tracked-caps eyebrows, transition-all, mixed italic-in-roman H1, focus-visible states, container discipline)",
+    "Dealt theme/shape or locked design.md across routes (depth-dependent)",
+    "sloplint verification and finish review"
+  ]
+}
+
